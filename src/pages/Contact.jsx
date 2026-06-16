@@ -11,7 +11,7 @@ function Contact(){
   //////////////:::export to server
  useEffect(()=>{
   const updated = async()=>{
-    const res = await fetch("http://real-estate-app-production-b069.up.railway.app/contact")
+    const res = await fetch("https://real-estate-app-production-b069.up.railway.app/contact")
     const data = await res.json()
     setElements(data)
   }
@@ -52,7 +52,7 @@ function Contact(){
 /////////////////////////////////////////////
     const upDate=  async ()=>{
         if (editId!==null){
-          const res =  await fetch(`http://real-estate-app-production-b069.up.railway.app/contact/${editId}`,{
+          const res =  await fetch(`https://real-estate-app-production-b069.up.railway.app/contact/${editId}`,{
         method: "PUT",
         headers: {"Content-Type": "application/json"},
         body : JSON.stringify({name: name,
@@ -74,7 +74,7 @@ function Contact(){
     /////creating elements/////
     
     const createElement =  async()=>{
-      const res = await fetch("http://real-estate-app-production-b069.up.railway.app/contact",{
+      const res = await fetch("https://real-estate-app-production-b069.up.railway.app/contact",{
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body : JSON.stringify({name: name,
@@ -90,7 +90,7 @@ function Contact(){
     ///////deleting:::::::::::::::::::::::::::::
 
     const del = async(id)=>{
-   await fetch(`http://real-estate-app-production-b069.up.railway.app/contact/${id}`,{
+   await fetch(`https://real-estate-app-production-b069.up.railway.app/contact/${id}`,{
         method: "DELETE"})
       setElements(elements.filter ((item)=>item._id !==id))
     }

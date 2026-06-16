@@ -10,7 +10,7 @@ function AddProperties (){
  /////////////linkt o serevr//////////////////////
  useEffect(()=>{
     const updated = async ()=>{ 
-        const res = await fetch("http://real-estate-app-production-b069.up.railway.app/AddProperties")
+        const res = await fetch("https://real-estate-app-production-b069.up.railway.app/AddProperties")
         const data = await res.json()
         setElements(data)     
     }
@@ -45,7 +45,7 @@ function AddProperties (){
  ///////////////update////////////
  const update = async ()=>{
   
-         const res = await fetch(`http://real-estate-app-production-b069.up.railway.app/AddProperties/${editId}`,{
+         const res = await fetch(`https://real-estate-app-production-b069.up.railway.app/AddProperties/${editId}`,{
         method: "PUT",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({ name: name, img: img, price:price })
@@ -60,26 +60,44 @@ function AddProperties (){
         setName('')
  }
  //////////////////////////create
- const createProperty = async  ()=>{
-    const res = await fetch("http://real-estate-app-production-b069.up.railway.app/AddProperties",{
+ const createProperty = async () => {
+  try {
+    const res = await fetch(
+      "https://real-estate-app-production-b069.up.railway.app/AddProperties",
+      {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ name: name, img: img, price:price })
-    } )
-    const data = await res.json()
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          img,
+          price,
+        }),
+      }
+    );
 
-    setElements( prev=>[...prev,data])
-    setImg('')
-        setPrice('')
-        setName('')
- }
+    const data = await res.json();
+    console.log("created:", data);
+
+    setElements((prev) => [...prev, data]);
+  } catch (err) {
+    console.log("ERROR:", err);
+  }
+};
  ////////////:delete///////////////
- const del =  async (id)=>{
-    await fetch(`http://real-estate-app-production-b069.up.railway.app/AddProperties/${id}`,{
-        method: "Delete"})
+ const del = async (id) => {
+  try {
+    await fetch(
+      `https://real-estate-app-production-b069.up.railway.app/AddProperties/${id}`,
+      {
+        method: "DELETE",
+      }
+    );
 
-    setElements( elements.filter((item)=>item._id!==id))
- }
+    setElements((prev) => prev.filter((item) => item._id !== id));
+  } catch (err) {
+    console.log(err);
+  }
+};
 
     return (
         <div>
